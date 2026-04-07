@@ -109,13 +109,14 @@ class Program
         Directory.CreateDirectory(outputDir);
         foreach( var textBlock in cllFile.TextBlocks)
         {
-            OutputTextBlock(textBlock, outputDir);
+            OutputTextFiles(textBlock.TextFiles, outputDir);
         }
+        OutputTextFiles(cllFile.Resources, outputDir);
         return (int)ReturnCodes.Success;
 
-        static void OutputTextBlock( TextBlock textBlock, string directory)
+        static void OutputTextFiles( IEnumerable<TextFile> textFiles, string directory)
         {
-            foreach( var textFile in textBlock.TextFiles )
+            foreach( var textFile in textFiles )
             {
                 // Null localPath shouldn't happen. Don't do anything with it.
                 if (textFile.LocalPath is null)
@@ -126,7 +127,7 @@ class Program
                 if (fileDir is null)
                     continue;
                 Directory.CreateDirectory( fileDir );
-                File.WriteAllText(filePath, textFile.Text);
+                File.WriteAllText(filePath, textFile.Text ?? string.Empty);
             }
         }
     }
